@@ -1,0 +1,19 @@
+{
+  "document_id": "INSTALL_001",
+  "original_filename": "windows-installation-troubleshooting.pdf",
+  "source_reference": "",
+  "pages": [
+    {
+      "original_page": 1,
+      "text": "Fix problems that block\nprograms from being\ninstalled or removed\nApplies To\nWindows 11\nWindows 10\nSummary\nIf a desktop app can’t be installed, uninstalled, or updated in Windows\n11, built‑in recovery options and troubleshooting steps can help resolve\ncommon issues such as incomplete installs or corrupted app data.\nNote\nUse these steps for Windows programs. If the app was installed\nfrom Microsoft Store, see Fix problems with apps from Microsoft\nStore."
+    },
+    {
+      "original_page": 2,
+      "text": "Try the following troubleshooting steps to resolve the issue.\nSolution 1. Restart your PC\nGo to Start \n > Power \n > Restart \n .\nSolution 2. Repair or reset the app (if\navailable)\n1. Select Start > Settings > Apps > Installed apps.\n2. Select the app, then select Advanced options.\n3. Select Repair.\n4. If the issue continues, select Reset.\nNote\nNot all desktop apps support repair or reset options.\nSolution 3. Uninstall the app from\nSettings\n1. Select Start > Settings > Apps > Installed apps.\n2. Select the app, then select Uninstall.\n3. Follow the on‑screen instructions.\nSolution 4. Use Windows\nTroubleshooters (if prompted)\n\nFix problems that block programs from being installed or removed | Microsoft Support"
+    },
+    {
+      "original_page": 3,
+      "text": "Windows 11 may automatically recommend troubleshooting steps when\ninstallation or removal fails. Follow the guidance provided in the error\nmessage or notification.\nMalware or security software issues\nIf you’re trying to remove malware or a suspicious app:\nUse Windows Security to run a scan.\nRemove the app only after threats are cleaned.\nIf the above steps did not resolve the issue, contact the app publisher for\nsupport or consider reinstalling Windows 11 using Reset this PC (keep\nyour files). For more information, see how to reset your PC."
+    }
+  ]
+}

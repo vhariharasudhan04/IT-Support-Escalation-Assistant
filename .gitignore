@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+iat/
+
+# Environment variables and credentials
+.env
+.env.*
+*.pem
+*.key
+wallet/
+*.zip
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+.pytest_cache/

@@ -1,0 +1,15 @@
+{
+  "document_id": "ACCOUNT_001",
+  "original_filename": "work-account-access.pdf",
+  "source_reference": "",
+  "pages": [
+    {
+      "original_page": 2,
+      "text": "If you forget your work or school account password, you may be able to\nreset it yourself using security information such as Microsoft\nAuthenticator, a phone, email address, security key or security questions.\nThe options available depend on how your organization has set up your\naccount.\nForgotten your password or can't sign\nin?\nIf you've already registered security information, you can use it to verify\nyour identity and create a new password.\n1. Go to passwordreset.microsoftonline.com\nRecover account\nTip\nIf that option is not available to you, go to\nmysignins.microsoft.com/security-info and select Can't\naccess your account?\n2. Enter your work or school email address or username and follow the\nprompts to verify your identity using a method you've previously set\nup.\n3. Follow the prompts to create a new password. Depending on your\norganization's settings, you may need to verify your identity a\nsecond time.\nIf you can't reset your password yourself or haven't registered for\npassword reset, contact your organization's administrator or help desk.\nMicrosoft customer support is not able to help you with a work or school\npassword.\nKnow your password but want to change\nit?"
+    },
+    {
+      "original_page": 3,
+      "text": "If you can sign in, you can change your existing work or school account\npassword from the My sign-ins dashboard.\n1. Start the sign-in process at mysignins.microsoft.com/security-info\nand select Password.\nSign in\n2. Enter and confirm your new password.\n3. Select Submit."
+    }
+  ]
+}

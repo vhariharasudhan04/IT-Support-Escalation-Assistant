@@ -1,0 +1,127 @@
+{
+  "document_id": "OUTLOOK_001",
+  "original_filename": "outlook-troubleshooting.pdf",
+  "source_reference": "",
+  "pages": [
+    {
+      "original_page": 1,
+      "text": "Microsoft Exchange Community (MEC)\nTechnical Airlift"
+    },
+    {
+      "original_page": 2,
+      "text": "Troubleshooting Slow Email \nDelivery in Outlook"
+    },
+    {
+      "original_page": 3,
+      "text": "Exchange architecture\n• ClientAccessFrontend = CAFE\nhttps traffic goes to TCP port 443\n• Backend\nhttps traffic goes to TCP port 444\n• No cross-server RPC!"
+    },
+    {
+      "original_page": 5,
+      "text": "Exchange architecture\nHow a request goes from client to and through Exchange and where data is logged."
+    },
+    {
+      "original_page": 6,
+      "text": "The Client\n1a Outlook ETL\n• Enable troubleshooting logging (ETL tracing) in Outlook -> options -> advanced (other)\n• The resulting data will contain very detailed debug logging.\n• To analyze the data collected you will need MS internal (!) tool Timber.exe.\n• Sample line showing response data\n1a. Outlook ETL trace\n1b.Fiddler"
+    },
+    {
+      "original_page": 7,
+      "text": "The Client\n1b Fiddler\n• Fiddler is a 3rd party web debugging proxy tool from Telerik\n• It CAN also be used for EXO troubleshooting when all other server-side data is not available to customers\n• Tip#1: Add “Server_ThinkTime” column to easily identify slow/fast requests. Here, it took 93.70 ms\n• Tip#2: Add “Overall_Elapsed” to get more information on network impact\n1a. Outlook ETL trace\n1b.Fiddler"
+    },
+    {
+      "original_page": 8,
+      "text": "The Client\n• Parts of request headers\n• Parts of response headers\n1a. Outlook ETL trace\n1b.Fiddler"
+    },
+    {
+      "original_page": 9,
+      "text": "IIS Logs on CAFE\nWhat's in there?\n• All activity passing through IIS will be logged into these files.\n• All Exchange http related client protocols go there:\n•\nActiveSync\n•\nAutoDiscover\n•\nECP\n•\nEWS\n•\nMapi (EMSMDB/NSPI)\n•\nOAB\n•\nOutlook Anywhere\n•\nOWA\n•\nRest (where it's used)\n•\nNote: POP3, IMAP4 and SMTP are NOT http(s) related therefore will not be logged into IIS logs.\nWhere is the data located?\n•\nDefault location: C:\\inetpub\\logs\\LogFiles\\W3SVC1\nHTTP Virtual \nDirectory\n CAFE role"
+    },
+    {
+      "original_page": 10,
+      "text": "• There is a header in each log file that normally looks like this.\n#Software: Microsoft Internet Information Services 10.0\n#Version: 1.0\n#Date: 2021-12-29 00:00:04\n#Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) \ncs(Referer) sc-status sc-substatus sc-win32-status time-taken\n• A typical line for a Mapi request could look like this:\n2021-12-29 16:31:13 10.97.125.7 POST /mapi/emsmdb/ MailboxId=a959ad90-8e9d-46fb-baf6-\nda4907eebf6b@contoso.com&CorrelationID=<empty>;&ClientRequestInfo=R:{1D9334E0-6FA3-446D-AE33-\n43966099CF81}:28;RT:Execute;CI:{C7CE9DD9-DA1D-4FAB-A505-5C6B76C516A9}:83240007;CID:{37B7010E-BE08-\n4B11-9D28-925413D3EEAB}&cafeReqId=fb2708fc-b11c-44c6-8752-c3420f6e53fb; 443 S-1-5-21-1733767465-\n2693730703-181997661-8997 10.97.125.9 \nMicrosoft+Office/16.0+(Windows+NT+10.0;+Microsoft+Outlook+16.0.14701;+Pro) - 200 0 0 90\nIIS Logs on CAFE\nHTTP Virtual \nDirectory\n CAFE role"
+    },
+    {
+      "original_page": 11,
+      "text": "Date\n2021-12-29\nTime\n16:31:13 \ns-ip\n10.97.125.7 \ncs-method\nPOST \ncs-uri-stem\n/mapi/emsmdb/ \ncs-uri-query\nMailboxId=a959ad90-8e9d-46fb-baf6-\nda4907eebf6b@contoso.com&CorrelationID=<empty>;&ClientRequestInfo=R:{1D9334E0-6FA3-446D-\nAE33-43966099CF81}:28;RT:Execute;CI:{C7CE9DD9-DA1D-4FAB-A505-\n5C6B76C516A9}:83240007;CID:{37B7010E-BE08-4B11-9D28-925413D3EEAB}&cafeReqId=fb2708fc-\nb11c-44c6-8752-c3420f6e53fb; \ns-port\n443 \ncs-username\nS-1-5-21-1733767465-2693730703-181997661-8997 \nc-ip\n10.97.125.9 \ncs(useragent)\nMicrosoft+Office/16.0+(Windows+NT+10.0;+Microsoft+Outlook+16.0.14701;+Pro)\ncs(Referer)\n-\nsc-status\n200\nsc-substatus\n0\nsc-win32-status\n0\ntime-taken\n90\nIIS Logs on CAFE\nHTTP Virtual \nDirectory\n CAFE role"
+    },
+    {
+      "original_page": 12,
+      "text": "What's in there?\n• All requests proxied to a backend server for further processing.\n• Each protocol has its own subdirectory\nWhere is the data located?\n• Default location: %ExchangeInstallPath%\\logging\\HttpProxy\nHttpProxy Logs on CAFE\nHTTP Virtual \nDirectory\n CAFE role"
+    },
+    {
+      "original_page": 13,
+      "text": "•\nThere is a header in each log file that looks like this.\n•\nExchange 2016 and 2019 are using the same headers.\nDateTime,RequestId,MajorVersion,MinorVersion,BuildVersion,RevisionVersion,ClientRequestId,\nProtocol,UrlHost,UrlStem,ProtocolAction,AuthenticationType,IsAuthenticated,AuthenticatedUs\ner,Organization,AnchorMailbox,UserAgent,ClientIpAddress,ServerHostName,HttpStatus,BackEndS\ntatus,ErrorCode,Method,ProxyAction,TargetServer,TargetServerVersion,RoutingType,RoutingHin\nt,BackEndCookie,ServerLocatorHost,ServerLocatorLatency,RequestBytes,ResponseBytes,TargetOu\ntstandingRequests,AuthModulePerfContext,HttpPipelineLatency,CalculateTargetBackEndLatency,\nGlsLatencyBreakup,TotalGlsLatency,AccountForestLatencyBreakup,TotalAccountForestLatency,Re\nsourceForestLatencyBreakup,TotalResourceForestLatency,ADLatency,SharedCacheLatencyBreakup,\nTotalSharedCacheLatency,ActivityContextLifeTime,ModuleToHandlerSwitchingLatency,ClientReqS\ntreamLatency,BackendReqInitLatency,BackendReqStreamLatency,BackendProcessingLatency,Backen\ndRespInitLatency,BackendRespStreamLatency,ClientRespStreamLatency,KerberosAuthHeaderLatenc\ny,HandlerCompletionLatency,RequestHandlerLatency,HandlerToModuleSwitchingLatency,ProxyTime\n,CoreLatency,RoutingLatency,HttpProxyOverhead,TotalRequestTime,RouteRefresherLatency,UrlQu\nery,BackEndGenericInfo,GenericInfo,GenericErrors,EdgeTraceId,DatabaseGuid,UserADObjectGuid\n,PartitionEndpointLookupLatency,RoutingStatus\nHttpProxy Logs on CAFE\nHTTP Virtual \nDirectory\n CAFE role"
+    },
+    {
+      "original_page": 14,
+      "text": "What to look for?\n• Parse out and filter down to the required fields, e.g. LogParser\n• I'd suggest: \n•\nDateTime, \n•\nTargetServer, \n•\nBackendProcessingLatency, \n•\nTotalRequestTime\n•\nTip: \nIf TotalRequestTime value is low, then it's probably not necessary to look any further on the backend.\nIn this case check HttpPipelineLatency and HttpProxyOverhead.\nCould be an auth issue, so check your DCs if TotalRequestTime is low but you have delays.\nAll latencies unit is ms (milliseconds).\nHttpProxy Logs on CAFE\nHTTP Virtual \nDirectory\n CAFE role"
+    },
+    {
+      "original_page": 15,
+      "text": "HttpProxy Logs on CAFE\nHTTP Virtual \nDirectory\n CAFE role\n• Sample log parsed with LogparserStudio"
+    },
+    {
+      "original_page": 16,
+      "text": "IIS Logs backend\nWhat's in there?\n• The same applies here to BE as to CAFE :\n•\nAll http base protocols will get logged: ActiveSync, AutoDiscover, ECP, EWS, Mapi (EMSMDB/NSPI), \nOAB, Outlook Anywhere, OWA, Rest (where it's used)\n• The same header line\n• BUT for Mapi/EMSMDB calls it’s pretty useless as there is NO guid for correlation purposes.\nWhere is the data located?\n•\nDefault location: C:\\inetpub\\logs\\LogFiles\\W3SVC2\nHTTP Virtual \nDirectory Mailbox role"
+    },
+    {
+      "original_page": 17,
+      "text": "IIS Logs backend\n• 2021-12-29 16:31:15 10.97.125.11 POST /mapi/emsmdb/ MailboxId=a959ad90-8e9d-\n46fb-baf6-da4907eebf6b@contoso.com 444 Anonymous 10.97.125.7 \nMicrosoft+Office/16.0+(Windows+NT+10.0;+Microsoft+Outlook+16.0.14701;+Pro) - 200 0 \n0 20\n• 2021-12-29 16:31:15 10.97.125.11 POST /mapi/emsmdb/ MailboxId=a959ad90-8e9d-\n46fb-baf6-da4907eebf6b@contoso.com 444 Anonymous 10.97.125.7 \nMicrosoft+Office/16.0+(Windows+NT+10.0;+Microsoft+Outlook+16.0.14701;+Pro) - 200 0 \n0 13\n• 2021-12-29 16:31:15 10.97.125.11 POST /mapi/emsmdb/ MailboxId=a959ad90-8e9d-\n46fb-baf6-da4907eebf6b@contoso.com 444 Anonymous 10.97.125.7 \nMicrosoft+Office/16.0+(Windows+NT+10.0;+Microsoft+Outlook+16.0.14701;+Pro) - 200 0 \n0 23\nHTTP Virtual \nDirectory Mailbox role"
+    },
+    {
+      "original_page": 18,
+      "text": "IIS Logs backend\nWhat to look for?\n• Like the fields used in IIS front-end (W3SVC1) logs we can use time-taken and compare to the timings \nprovided in the protocol logs on front-end and back-end.\n•\nFront-End : HttpProxy -> HttpProxy's BackendProcessingLatency\n•\nBack-End : MapiHttp -> TotalRequestLatency\n• The below relation must be true:\n•\nBackendProcessingLatency(HttpProxy) > time-taken(W3SVC2) > TotalRequestLatency(MapiHttp)\nHTTP Virtual \nDirectory Mailbox role"
+    },
+    {
+      "original_page": 19,
+      "text": "Protocol Logs on Backend\nWhat's in there?\n• There are 2 logging directories, depending on the provider in use: EMSMDB or NSPI.\n•\nEMSMDB -> Mailbox store logs will contain all requests made for the store database.\n•\nNSPI -> AddressBook actions will be logged into its own files. \nThe key difference is, Exchange is proxying NSPI request to a Global Catalog server.\nWhere is the data located?\n• Default location: \n•\nMailbox logs: %ExchangeInstallPath%\\Logging\\MapiHttp\\Mailbox\n•\nAddressBook logs: %ExchangeInstallPath%\\Logging\\MAPI AddressBook Service\nHTTP Virtual \nDirectory Mailbox role"
+    },
+    {
+      "original_page": 20,
+      "text": "Protocol Logs on Backend\nWhat does it look like?\n• EMSMDB\n2021-12-29T16:31:14.474Z,fb2708fc-b11c-44c6-8752-c3420f6e53fb,{1D9334E0-6FA3-446D-AE33-\n43966099CF81}:28,{37B7010E-BE08-4B11-9D28-\n925413D3EEAB},Execute,200,0,0,0,27,Unknown,15,1,2375,17,,CKirk@contoso.com,,,a959ad90-8e9d-46fb-baf6-\nda4907eebf6b@contoso.com,3796279e-ec91-4f85-8b90-\n716d5cd090f2,ckirk@contoso.com,10.97.125.9,EX19B.NB1.LAB,<null>,,MAPIAAAAAOC4ib/e/c//zfzR4NL/zf/f79ji0efd6N6Ep5\namkaeUp5WnkqPsQgAAAAAAAA==,23-VF89dw==,{C7CE9DD9-DA1D-4FAB-A505-\n5C6B76C516A9}:83240007,OUTLOOK.EXE,16.0.14701.20230,1,Negotiate,,,,,,,,,Anonymous,>[18]>[21]<[18]<[21],,cpn=M_A\nBR/RUM_ABR/RUM_ABRC/M_APAR/M_APRH/M_DTC/M_DTQ/M_DTE/M_RDE/M_RDrE/M_RDrEc/M_RDEc/M_DTEc/M_APoRH/M_AER/;cpv=0/7/7\n/17/17/17/17/17/17/17/26/26/26/27/27/;Dbl:EXR.T[]=6;I32:MB.C[]=2;F:MB.AL[]=3.5;Dbl:ST.T[]=6;Dbl:MAPI.T[]=7;I32:\nROP.C[]=31660;I32:MAPI.C[]=41;I32:RPC.C[]=2;Dbl:RPC.T[]=7;Dbl:BudgUse.T[]=17.9904003143311,\n• NSPI\n#Fields: date-time,session-id,seq-number,client-name,organization-info,client-ip,server-\nip,protocol,operation,rpc-status,processing-time,operation-specific,failures,authentication,delay\n2021-12-29T16:31:12.028Z,42,0,/o=Org42/ou=Exchange Administrative Group \n(FYDIBOHF23SPDLT)/cn=Recipients/cn=5ac4b99a470d41cfaca9903290ed5f1d-Christian \nKirk,,10.97.125.9,10.97.125.11,MapiHttp,NspiBind,,2,,,None,\nHTTP Virtual \nDirectory Mailbox role"
+    },
+    {
+      "original_page": 21,
+      "text": "Protocol Logs on Backend\nWhat to look for?\n1. MapiHttp\nWhen we know the WHO and the WHEN, then we can filter the log to only show this users activity, logparser\nor Excel are your friends.\n• DateTime in as always UTC, with millisecond resolution.\n• RequestType the activity, logon/logoff, (dis-)connect, Execute, NotificationWait\n• AuthenticatedUserEmail and/or ActAsUserEmail will contain the user in question.\n• Check the MailboxId for the mailbox's ExchangeGuid (+ domain name).\n• ClientMode: 1 = OnlineMode or 2 = CachedMode\n• TotalRequestLatency, unit is ms\n• If TotalRequestLatency is high, this might be due to not getting the data fast enough.\ne.g. ropRestrict on a folder with many items -> high database I/O\nHTTP Virtual \nDirectory Mailbox role"
+    },
+    {
+      "original_page": 22,
+      "text": "Protocol Logs on Backend\nDateTime, RequestType, TotalRequestLatency, AuthenticatedUserEmail, MailboxId, ClientMode\n2021-12-29T16:31:14.474Z,fb2708fc-b11c-44c6-8752-c3420f6e53fb,{1D9334E0-6FA3-446D-\nAE33-43966099CF81}:28,{37B7010E-BE08-4B11-9D28-\n925413D3EEAB},Execute,200,0,0,0,27,Unknown,15,1,2375,17,,CKirk@contoso.com,,,a959ad90-\n8e9d-46fb-baf6-da4907eebf6b@contoso.com,3796279e-ec91-4f85-8b90-\n716d5cd090f2,ckirk@contoso.com,10.97.125.9,EX19B.NB1.LAB,<null>,,MAPIAAAAAOC4ib/e/c//z\nfzR4NL/zf/f79ji0efd6N6Ep5amkaeUp5WnkqPsQgAAAAAAAA==,23-VF89dw==,{C7CE9DD9-DA1D-4FAB-\nA505-\n5C6B76C516A9}:83240007,OUTLOOK.EXE,16.0.14701.20230,1,Negotiate,,,,,,,,,Anonymous,>[18\n]>[21]<[18]<[21],,cpn=M_ABR/RUM_ABR/RUM_ABRC/M_APAR/M_APRH/M_DTC/M_DTQ/M_DTE/M_RDE/M_R\nDrE/M_RDrEc/M_RDEc/M_DTEc/M_APoRH/M_AER/;cpv=0/7/7/17/17/17/17/17/17/17/26/26/26/27/27\n/;Dbl:EXR.T[]=6;I32:MB.C[]=2;F:MB.AL[]=3.5;Dbl:ST.T[]=6;Dbl:MAPI.T[]=7;I32:ROP.C[]=316\n60;I32:MAPI.C[]=41;I32:RPC.C[]=2;Dbl:RPC.T[]=7;Dbl:BudgUse.T[]=17.9904003143311,\nHTTP Virtual \nDirectory Mailbox role"
+    },
+    {
+      "original_page": 23,
+      "text": "Protocol Logs on Backend\nWhat to look for? (cont.)\n2. MapiAddressBook\nLook for the ProcessingTime value.\nExample entry (with CU11):\n2021-12-29T16:31:13.304Z,43,0,/o=Org42/ou=Exchange Administrative Group \n(FYDIBOHF23SPDLT)/cn=Recipients/cn=5ac4b99a470d41cfaca9903290ed5f1d-Christian \nKirk,,10.97.125.9,10.97.125.11,MapiHttp,NspiBind,,2,,,None,\nIf this value is high, you'd better look at the GlobalCatalog server because Exchange does not provide any \nlocal data, we just proxy.\n• Communication between Exchange and GlobalCatalog servers for NSPI is RPC - not LDAP!\n• Tip: Starting with Exchange 2019 CU12, we'll provide the GC name we’re connected.\nHTTP Virtual \nDirectory Mailbox role"
+    },
+    {
+      "original_page": 24,
+      "text": "Store level\n• There used to be “Exchange User Monitor” but it’s gone from \nMicrosofts web pages.\n• Much easier to use is Get-StoreUsageStatistics"
+    },
+    {
+      "original_page": 25,
+      "text": "Store level\nWhere is the data located?\n• In-Memory of the store worker process\nWhat does it look like?\n•\nGet-StoreUsageStatistics -Identity <Your User>\nTimeInServer\n: 832\nTimeInCPU\n: 890\nROPCount\n: 1531\nPageRead\n: 2\nPagePreread\n: 0\nLogRecordCount\n: 7180\nLogRecordBytes\n: 5374932"
+    },
+    {
+      "original_page": 26,
+      "text": "DailyPerformanceLogs\nWhat's in there?\n• A quite large set of counters collected automatically by Exchange.\n• ~240 performance counter objects\n• 1900+ individual counters\n• Sample rate is 1min-1, running 24h, then a new file is created.\n• File size typically 1GB+\n• Automatically sanitized if directory size exceeds 5GB.\nWhere is the data located?\n• Default location:\n• C:\\Program Files\\Microsoft\\Exchange Server\\V15\\Logging\\Diagnostics\\DailyPerformanceLogs"
+    },
+    {
+      "original_page": 27,
+      "text": "DailyPerformanceLogs\nGenerally, look for:\n• Deviations from normal behavior, but for this \nyou need to know what is \"normal\".\n• Which counters go in parallel, which diverge?\n• For a start we can still use the documentation \nprovided for Exchange 2013.\nExchange 2013 Performance Counters"
+    },
+    {
+      "original_page": 28,
+      "text": "Windows Performance Analyzer (aka xPerf)\nWhat's in there?\n• VERY rich and deep data collection\n• This really goes far beyond what we can discuss here\n• Some links to get you started: \n• Windows Performance Toolkit\n• Windows Performance Recorder\n• Windows Performance Analyzer\nWhat does it look like?\n• It's an ETL file + possibly a collection of (debug) symbol files saved on the machine where the data was \ncollected\nWhat to look for?\n• Depends, see examples on: Defrag Tools"
+    },
+    {
+      "original_page": 29,
+      "text": "Appendix\n• Diagram for “Following a Mapi call end-2-end.emf”\nThe main purpose is to show you where in the flow you are and \nwhat logs are available"
+    },
+    {
+      "original_page": 30,
+      "text": "Appendix\n• Ready to use LogparserStudio queries\nLatency checker for IIS, HttpProxy and MapiHttp(Mbx)\n• Download link for LogparserStudio is here:\nhttps://techcommunity.microsoft.com/gxcuf89792/attachments/gxcuf89792/Exchange/16744/1/LPSV2.D2.\nzip\n• One word on log formats – they are different\nIIS -> IISW3CLOG (if uncustomized)\nHttpProxy -> EELXLOG\nMapiHttp -> EELXLOG\nMapiAB -> EELLOG"
+    },
+    {
+      "original_page": 31,
+      "text": "Thanks for joining this session"
+    }
+  ]
+}

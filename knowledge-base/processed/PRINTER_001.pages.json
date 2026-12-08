@@ -1,0 +1,39 @@
+{
+  "document_id": "PRINTER_001",
+  "original_filename": "printer-troubleshooting.pdf",
+  "source_reference": "",
+  "pages": [
+    {
+      "original_page": 1,
+      "text": "Connect to a network printer\nQuick start guide for info workers\nWhere’s the !#%@&? printer?! \nHere it is: Start > Settings > Devices > Printers and scanners.\nThe printers your PC knows about\nKnow where the files go\nIf you’re always in the same office using the \nsame printer, this is a helpful feature to turn on. \nIf you move around a lot, avoid surprises by \nturning this feature off so you don’t try to send \nfiles to a printer somewhere else."
+    },
+    {
+      "original_page": 2,
+      "text": "Connect to a network printer\nLet’s walk through the options.\n1. Select this \nWe’ll search your network \nfor more printers.\n2. If the search comes back \nempty, select this\nYou’ll see some choices we’ll \ndiscuss for the next few pages.\nWhat if the printer you want isn’t listed?"
+    },
+    {
+      "original_page": 3,
+      "text": "Connect to a network printer\nWhich ones are the best for you can depend on the size of the business you’re working for. If you work for a large \ncorporation with thousands of people, it’s likely that the printers are joined to the corporate network and, under \nnormal conditions, you should‘ve been able to find the one you want. So before trying anything else with the \nsoftware, go check the physical printer to see if the power is on, it’s warmed up, and ready to go by making a \nquick copy of something. If you’re in a small or medium-sized business, you’ve probably already checked all that \nbecause it’s not as far to walk. ;-) \nTry the default option\nEven when the printer doesn’t \nseem that old, it can pay to \ntry this.\nYou’ve got a lot of options here\nWhen you’re at the printer, see if its name (or \nmaybe its IP address) is taped to it or pinned \nabove it. Jot that down before you go back to \nyour PC. When at your PC, do this:"
+    },
+    {
+      "original_page": 4,
+      "text": "Connect to a network printer\nIf the default option came up empty and you’re in a medium or large organization, you might be able to search \nfor a printer based on your location. If you’re in a small business in a single location, you probably won’t see this \noption listed.\n1. Search by location, if available\nSelect Next to see a way to browse \nby building.\n2. Browse to see locations\nIf you’ve got multiple floors, \nbuildings, or cities, this can \nhelp narrow your choices \nand show you the name of \nthe printer you’re trying to \nconnect to. \n3. To connect, \ndouble-click\nOr press and hold \nthe name of the \nprinter that appears \nin this list."
+    },
+    {
+      "original_page": 5,
+      "text": "Connect to a network printer\nIf the default search didn’t find the printer and you don’t have the option to search by location, try searching for it \nby name. \nIn large companies, the “computername” shown in the examples is likely the name of the server that many of the \nprinters in your location are connected to. If you’re not sure what this is but you know the name of another printer \nin the organization, you can try that server name here. But if you don’t know the name, you’re probably not going \nto be able to guess and you’re going to need ask someone, such as a coworker who has connected to the printer or \nyour IT folks.\nIn a small business, the name might be the name of a PC that’s in a room with the printer. As it goes with a large \nbusiness, if you don’t know, you’re going to have to ask.\nType the name\nTake a careful look at the examples \ngiven because the direction of the \nslashes matters.\nSelect Next."
+    },
+    {
+      "original_page": 6,
+      "text": "Connect to a network printer\nSelect this and then Next\nIf you’re in a medium or large business and nothing has worked so far, it’s likely that you’re going to have to contact \nyour IT department and ask for help. If their response is to give you only the printer’s IP address (or hostname) to \ngo on, that’s OK—they’re actually being really helpful—because you’ll just need to paste it into a box and you’re done.\nEnter the address and then select Next"
+    },
+    {
+      "original_page": 7,
+      "text": "Connect to a network printer\nA small- or medium-size business might have a Bluetooth wireless network printer. If you know that your \noffice has a wireless printer, do this:\nSelect this and then Next\nYou’ll kick off a search for \nwireless printers that you \ncan then select and try to \nconnect to."
+    },
+    {
+      "original_page": 8,
+      "text": "Connect to a network printer\nOne thing a small business (which in this case means fewer than 100 devices on the network) can try is to manually add \na network printer. Here’s how: \nSelect this and then Next\nSelect Use exisiting port and then...\nExpand the list, pick a printer that begins with “WSD-” \n(and then a long number), and then select Next.\nIf there are a lot of “WSD-” entries in the list, you’ll \nhave to ask someone in your organization which one \nto choose."
+    }
+  ]
+}

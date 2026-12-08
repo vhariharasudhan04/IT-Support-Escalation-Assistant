@@ -1,0 +1,15 @@
+{
+  "document_id": "STORE_001",
+  "original_filename": "microsoft-store-app-troubleshooting.pdf",
+  "source_reference": "",
+  "pages": [
+    {
+      "original_page": 2,
+      "text": "Fix problems with apps\nfrom Microsoft Store\nApplies To\nWindows 11\nWindows 10\nXbox\nIf you're in Windows 11 and you're having problems with an app from\nMicrosoft Store, consider these updates and fixes.\nFirst, sign in to your Microsoft account. Next, work through these\npossible solutions in the order presented. \n1. Close and reopen the app.\nSelect the Close (X) button in the upper-right corner of the app\nwindow to close it. Then, reopen the app.\n2. Make sure Windows is up to date.\nSelect Start > Settings > Windows Update > Check for updates. If\nthere is an available update, select Install now.\nCheck for updates\n3. Make sure that your app works with Windows 11. For more info,\nsee Your app doesn't work with Windows."
+    },
+    {
+      "original_page": 3,
+      "text": "4. Update Microsoft Store.\nSelect Start, then from the apps list, select Microsoft Store. In\nMicrosoft Store, select Library > Get updates. If an update for\nMicrosoft Store is available, it will start installing automatically.\nCheck for updates\n5. Troubleshoot games.\nIf you're having issues installing a game, see Troubleshoot game\ninstallations on Windows.\n6. Repair or reset your apps.\nSee Repair or Remove programs in Windows.\n7. Reinstall your apps\nIn Microsoft Store, select Library. Find the app you want to reinstall,\nand then select Install.\nOpen Microsoft Store\nSee also\nIf you can't find Microsoft Store, see Trouble finding Microsoft Store in\nWindows 10.\nIf you're having trouble launching Microsoft Store, see Microsoft Store\ndoesn't launch.\nIf you can launch the Microsoft Store but you are just having trouble\nfinding or installing an app, see I can't find or install an app from\nMicrosoft Store.\nNeed more help?\nContact Support\nFor technical support, go to Contact Microsoft Support, enter your\nproblem and select Get Help. If you still need help, select Contact\nSupport to be routed to the best support option."
+    }
+  ]
+}

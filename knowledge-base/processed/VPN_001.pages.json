@@ -1,0 +1,19 @@
+{
+  "document_id": "VPN_001",
+  "original_filename": "windows-vpn-connection.pdf",
+  "source_reference": "",
+  "pages": [
+    {
+      "original_page": 2,
+      "text": "Windows 11\nWindows 10\nSummary\nThis article explains how to create and connect to a VPN in Windows 11\nto help secure your internet connection at work or on public networks.\nWhether it's for work or personal use, you can connect to a virtual\nprivate network (VPN) on your Windows device. A VPN connection can\nhelp provide a more secure connection and access to your company's\nnetwork and the internet, for example, when you’re working from a\ncoffee shop or similar public place.\nOpen VPN settings\nNote\nThis feature is not available in Windows 11 SE. Learn more.\nCreate a VPN profile\nBefore you can connect to a VPN, you must have a VPN profile on your\ndevice. You can either create a VPN profile on your own or set up a work\naccount to get a VPN profile from your company.\nBefore you start:\nIf it’s for work, look for VPN settings or a VPN app on your\ncompany’s intranet site while you’re at work, or contact your\ncompany's support person.\nIf it’s for a VPN service you subscribe to for personal use, visit the\nMicrosoft Store to see if there’s an app for that service, or go to the\nVPN service’s website to see if the VPN connection settings to use\nare listed there.\nOnce you have your work or personal VPN settings ready:"
+    },
+    {
+      "original_page": 3,
+      "text": "1. In the \n Settings app on your Windows device select Network &\ninternet > VPN > Add VPN.\n2. Under Add a VPN connection, do the following:\nFor VPN provider, choose Windows (built-in).\nIn the Connection name box, enter a name you'll recognize (for\nexample, My Personal VPN). This is the VPN connection name\nyou'll look for when connecting.\nIn the Server name or address box, enter the address for the\nVPN server.\nFor VPN type, choose the type of VPN connection you want to\ncreate. You’ll need to know which kind of VPN connection your\ncompany or VPN service uses.\nFor Type of sign-in info, choose the type of sign-in info (or\ncredentials) to use. This might be a username and password,\none-time password, certificate, or a smart card if you’re\nconnecting to a VPN for work. Enter your username and\npassword in the respective boxes (if required).\n3. Select Save.\nIf you need to edit the VPN connection info or specify additional\nsettings, such as proxy settings:\nFrom the VPN settings page, select the VPN connection you want to\nedit, select Advanced options, then select Edit next to the details\nyou want to update. Once you've made the updates needed select\neither Save or Apply.\nConnect to a VPN\nWhen you have a VPN profile, you’re ready to connect.\nConnect to a VPN quickly from your taskbar:\n1. On your taskbar, select the Network, Volume, Battery \n \n \n icon\n> VPN."
+    },
+    {
+      "original_page": 4,
+      "text": "2. If you have one VPN configured, you can turn it on and off by\ntoggling the left side of the VPN quick setting, marked with a (1),\nbelow.\n3. If there are multiple VPNs configured, you will need to select one to\nconnect to. Select Manage VPN connections \n (marked with a (2) in\nthe image), select the one you want from the list of connections, and\nthen select Connect.\n4. If prompted, enter your username and password or other sign in\ninfo.\nConnect to a VPN from the Windows Settings page:\n1. In the \n Settings app on your Windows device select Network &\ninternet > VPN.\n2. Next to the VPN connection you want to use, select Connect.\n3. If prompted, enter your username and password or other sign in\ninfo.\nVerify VPN connection\nOn the VPN settings page, the VPN connection name\nwill display Connected underneath it.\nOn the taskbar, a blue shield will display when you're connected to a\nrecognized VPN."
+    }
+  ]
+}
